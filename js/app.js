@@ -101,25 +101,45 @@ export class Page {
   }
 
   renderHeadline() {
+    const base = Desk.accuracy({ methods: [Desk.BASELINE], fieldSets: ["pv_test_2k", "plantdoc"] }).rows[0].values;
+    const lab = base.pv_test_2k.split(" ")[0];
+    const field = base.plantdoc.split(" ")[0];
+    const setText = (id, text) => {
+      const node = this.doc.getElementById(id);
+      if (node) {
+        node.textContent = text;
+      }
+    };
+    setText("lab-score", lab);
+    setText("field-score", field);
+    setText("drop-score", `−${(Number(lab) - Number(field)).toFixed(1)} pts`);
     const box = this.doc.getElementById("headline");
     if (!box) {
       return;
     }
-    const base = Desk.accuracy({ methods: [Desk.BASELINE], fieldSets: ["pv_test_2k", "plantdoc"] }).rows[0].values;
     const audit = Desk.copyAudit().counts;
     const cards = [
-      [`${base.pv_test_2k.split(" ")[0]}% → ${base.plantdoc.split(" ")[0]}%`, "ResNet-50, lab photos to PlantDoc field photos"],
-      ["+23.5 / −10.8", "DINOv2-L probe: PlantDoc gain, apple loss"],
-      ["+41.5 / −14.3", "SigLIP2 zero-shot: PlantDoc gain, potato loss"],
-      [`${audit.copiesFlaggedByAnyRule} of ${audit.tomatoPhotos}`, "2026 tomato photos that copy PlantDoc"],
+      ["+23.5", "−10.8", "DINOv2-L probe", "gains on PlantDoc, loses on apple"],
+      ["+41.5", "−14.3", "SigLIP2 zero-shot", "gains on PlantDoc, loses on potato"],
+      ["+4.5", "−8.8", "3 augmentations", "gain on PlantDoc, lose on tomato"],
+      [String(audit.copiesFlaggedByAnyRule), `of ${audit.tomatoPhotos}`, "tomato photos", "are near-copies of PlantDoc"],
     ];
     clear(box);
-    for (const [value, label] of cards) {
-      box.append(el(this.doc, "div", { className: "stat" }, [
-        el(this.doc, "strong", { text: value }),
+    cards.forEach(([up, down, title, label], index) => {
+      const card = el(this.doc, "div", { className: "stat rise" }, [
+        el(this.doc, "p", { className: "stat-nums" }, [
+          el(this.doc, "strong", { className: "up", text: up }),
+          el(this.doc, "strong", { className: "down", text: down }),
+        ]),
+        el(this.doc, "p", { className: "stat-title", text: title }),
         el(this.doc, "span", { text: label }),
-      ]));
-    }
+      ]);
+      card.style.setProperty("--d", String(4 + index));
+      if (index === cards.length - 1) {
+        card.classList.add("audit");
+      }
+      box.append(card);
+    });
   }
 
   renderExplorer() {
@@ -144,11 +164,12 @@ export class Page {
       caption.textContent = `${set.name}: ${set.images.toLocaleString("en-US")} photos, ${set.classes} classes, chance ${set.chancePercent}%. ${this.view.metric === "balanced" ? "Balanced accuracy" : "Mapped accuracy"}, mean ± sd over 3 seeds.`;
     }
     clear(body);
-    for (const row of ranking.rows) {
+    for (const [index, row] of ranking.rows.entries()) {
       const isBaseline = row.method === Desk.BASELINE;
       const isHighlighted = this.view.highlight.includes(row.method);
       const bar = el(this.doc, "span", { className: "bar" });
       bar.style.width = `${Math.max(0, Math.min(100, row.mean))}%`;
+      bar.style.setProperty("--i", String(index));
       const tr = el(this.doc, "tr", { className: [isBaseline ? "baseline" : "", isHighlighted ? "highlight" : ""].join(" ").trim() }, [
         el(this.doc, "td", { text: String(row.rank) }),
         el(this.doc, "th", { scope: "row", text: row.method + (isBaseline ? " (baseline)" : "") }),
