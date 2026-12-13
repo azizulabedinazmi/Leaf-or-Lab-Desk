@@ -86,6 +86,12 @@ The default router is hosted [Otari](https://otari.ai/) (`https://api.otari.ai/a
 storage for this origin and is never sent to this site or to partner sites. Any OpenAI-compatible router that allows
 browser CORS works.
 
+**Why the demo uses Gemini, not Otari.** When I signed up, the challenge's Otari voucher had already been fully
+redeemed, so my workspace had $0.00 and every request was refused with HTTP 402 ("Insufficient funds"). The site
+showed that message correctly, but I could not test on Otari without credit. Testing and the demo video therefore use
+Google's Gemini API on the Google AI Studio free tier: paste the key in **⚙ AI model settings** and the panel
+recognises it and switches provider. No code changed, and Otari stays the default for visitors who have credit.
+
 ## Run it locally
 
 Needs Node.js 22 or newer.
