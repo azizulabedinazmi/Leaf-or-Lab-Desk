@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leaf or Lab Research Desk</title>
+    <meta name="description" content="An open agentic website for the Leaf or Lab study: plant disease models trained on lab photos, tested on four field photo sets. Explore the results, or ask the in-browser agent network.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#main"><img src="favicon.svg" alt="" width="28" height="28"> Leaf or Lab <span>Research Desk</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#explorer">Explorer</a>
+          <a href="#claims">Claims</a>
+          <a href="#audit">Copy audit</a>
+          <a href="#datasets">Data</a>
+          <a href="#assistant">Ask the desk</a>
+          <a href="#for-agents">For agents</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Independent research · open agentic website</p>
+          <h1>Lab-trained plant disease models score 99%. In the field, <em>which fix helps depends on which field set you test on.</em></h1>
+          <p class="sub">The Leaf or Lab study trained 20 methods on PlantVillage lab photos and tested them on four field photo sets: PlantDoc, apple orchards, a 2026 tomato set and a potato set. This desk publishes every result table, and an agent network that answers from those tables, in your browser.</p>
+          <div id="headline" class="stats" aria-label="Headline numbers"></div>
+          <p class="cta"><a class="button" href="#assistant">Ask the desk</a> <a class="button ghost" href="https://github.com/azizulabedinazmi/Leaf-or-Lab" rel="noopener">Study repository</a></p>
+        </div>
+      </section>
+
+      <section id="explorer" class="wrap block" aria-labelledby="explorer-heading">
+        <h2 id="explorer-heading">Results explorer</h2>
+        <p>Pick a test set. Methods are ranked best first; the last column is points over the ResNet-50 baseline. The assistant can change this view for you.</p>
+        <div class="controls">
+          <label for="field-set">Test set</label>
+          <select id="field-set"></select>
+          <fieldset>
+            <legend>Metric</legend>
+            <label><input type="radio" name="metric" id="metric-accuracy" value="accuracy" checked> Accuracy</label>
+            <label><input type="radio" name="metric" id="metric-balanced" value="balanced"> Balanced accuracy</label>
+          </fieldset>
+          <button type="button" id="clear-highlight" class="small">Clear highlights</button>
+        </div>
+        <div class="tablewrap">
+          <table class="ranking">
+            <caption id="ranking-caption"></caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Method</th><th scope="col">Score (%)</th><th scope="col">vs ResNet-50</th></tr></thead>
+            <tbody id="ranking-body"></tbody>
+          </table>
+        </div>
+        <noscript><p>This table needs JavaScript. The same numbers are in the study repository's results folder.</p></noscript>
+      </section>
+
+      <section id="claims" class="wrap block" aria-labelledby="claims-heading">
+        <h2 id="claims-heading">Same fix, different verdict</h2>
+        <p>Gain in points over ResNet-50 on the same images, with a 95% paired-bootstrap interval. Green is a significant gain and red a significant loss after Holm correction; grey is not significant.</p>
+        <div class="tablewrap">
+          <table class="claims">
+            <thead><tr><th scope="col">Method</th><th scope="col">PlantDoc</th><th scope="col">Apple</th><th scope="col">Tomato</th><th scope="col">Potato</th></tr></thead>
+            <tbody id="claims-body"></tbody>
+          </table>
+        </div>
+        <p class="note">Scored only among each crop's own classes, the DINOv2-L probe's PlantDoc gain is −0.5 points: it learns which crop it sees, not which disease.</p>
+      </section>
+
+      <section id="audit" class="wrap block" aria-labelledby="audit-heading">
+        <h2 id="audit-heading">Tomato near-copy audit</h2>
+        <div id="audit-text"></div>
+      </section>
+
+      <section id="datasets" class="wrap block" aria-labelledby="datasets-heading">
+        <h2 id="datasets-heading">Test sets</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">Set</th><th scope="col">Kind</th><th scope="col">Photos</th><th scope="col">Classes</th><th scope="col">Source</th></tr></thead>
+            <tbody id="datasets-body"></tbody>
+          </table>
+        </div>
+        <p class="note">No images are hosted here. All models were trained on PlantVillage (54,305 photos, 38 classes, 14 crops) with a leak-free grouped split, 3 seeds each.</p>
+      </section>
+
+      <section id="assistant" class="assistant wrap block" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the desk</h2>
+        <p>The assistant is an agent network that runs in this browser tab. It reads the study's tables through this page's own functions, can set the explorer above, and, after you agree on a card, asks the Endpoint Primer site to explain a statistics term.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Your key stays in this browser; it is never sent to this site or to partner sites.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="for-agents" class="wrap block" aria-labelledby="agents-heading">
+        <h2 id="agents-heading">For agents and other agentic websites</h2>
+        <p>This site follows the Worldwide Agentic Web MVP specification. Its agent network is public and any agentic website can call it; its nine read-only look-ups are shared with every origin through the action bridge.</p>
+        <dl class="facts">
+          <dt>Network URL</dt><dd><code id="network-url">https://azizulabedinazmi.github.io/leaf-or-lab-desk/leaf_or_lab_desk</code></dd>
+          <dt>Manifest</dt><dd><a href="agent-manifest.json">agent-manifest.json</a></dd>
+          <dt>Network definition</dt><dd><a href="leaf_or_lab_desk.network.json">leaf_or_lab_desk.network.json</a></dd>
+          <dt>Links</dt><dd><a href="links.json">links.json</a></dd>
+          <dt>Action bridge</dt><dd><a href="bridge/action-bridge.html">bridge/action-bridge.html</a></dd>
+          <dt>Runtime</dt><dd><a href="runtime/index.js">runtime/</a> (browser only, no server)</dd>
+          <dt>Partner</dt><dd><a href="https://endpoint-primer.pages.dev/" rel="noopener">Endpoint Primer</a>, after a consent card</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Study by Azizul Abedin Azmi. Independent research, draft under revision; not affiliated with the dataset owners and not an agronomic tool. Code MIT, study text and figures CC BY 4.0.</p>
+        <p><a href="https://github.com/azizulabedinazmi/Leaf-or-Lab" rel="noopener">Study repository</a> · <a href="https://github.com/azizulabedinazmi/leaf-or-lab-desk" rel="noopener">Site source</a> · <a href="agent-manifest.json">Agent manifest</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
