@@ -1,12 +1,22 @@
 # Leaf or Lab Research Desk
 
+[![Devpost](https://img.shields.io/badge/Devpost-Leaf_or_Lab_Research_Desk-003E54?logo=devpost&logoColor=white)](https://devpost.com/software/leaf-or-lab-research-desk)
+[![Open Agentic Web Challenge](https://img.shields.io/badge/Hackathon-Open_Agentic_Web_Challenge-7bd88f)](https://cognizant-agenticweb.devpost.com/)
+[![Live site](https://img.shields.io/badge/Live_site-GitHub_Pages-c8f26a?logo=github&logoColor=black)](https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/)
+[![Spec](https://img.shields.io/badge/Agentic_Web_spec-profile_0.3-2f6b3a)](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
+[![Study](https://img.shields.io/badge/Study-Leaf_or_Lab-1d4a2b)](https://github.com/azizulabedinazmi/Leaf-or-Lab)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![No server](https://img.shields.io/badge/Runtime-in_browser,_no_server-555)](runtime/)
+
 An open agentic website for the [Leaf or Lab](https://github.com/azizulabedinazmi/Leaf-or-Lab) study: plant disease
 classifiers trained on PlantVillage lab photos, tested on four field photo sets. People can explore every result
 table, and an agent network that runs in the browser answers questions from those tables. It can set the page's
 results explorer for the visitor, and asks a partner agentic website to explain statistics terms.
 
-**Live site:** https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/
-**Network URL:** `https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/leaf_or_lab_desk`
+- **Live site:** https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/
+- **Devpost project:** https://devpost.com/software/leaf-or-lab-research-desk
+- **Hackathon:** [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/)
+- **Network URL:** `https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/leaf_or_lab_desk`
 
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) on the
 [Worldwide Agentic Web MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (profile 0.3).
