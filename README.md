@@ -11,6 +11,19 @@ results explorer for the visitor, and asks a partner agentic website to explain 
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) on the
 [Worldwide Agentic Web MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (profile 0.3).
 
+![Leaf or Lab Research Desk: the lab-to-field meter, 99.4% on lab photos and 28.0% on PlantDoc field photos](docs/screenshots/1-hero.jpg)
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Results explorer with two methods highlighted](docs/screenshots/2-explorer.jpg) | ![Same fix, different verdict: bootstrap-tested claims](docs/screenshots/3-claims.jpg) |
+| **Results explorer.** 20 methods ranked per test set; the agent can set this view. | **Same fix, different verdict.** Bootstrap-tested gains that reverse across field sets. |
+| ![Tomato near-copy audit and the test sets](docs/screenshots/4-audit-data.jpg) | ![Ask the desk: the in-browser agent network](docs/screenshots/5-assistant.jpg) |
+| **Copy audit and test sets.** 350 of 830 tomato photos are near-copies of PlantDoc. | **Ask the desk.** The agent network, its partner, and bring-your-own-key settings. |
+| ![For agents: network URL, manifest and action bridge](docs/screenshots/6-for-agents.jpg) | ![The site on a phone](docs/screenshots/7-mobile.jpg) |
+| **For agents.** Network URL, manifest, network definition and action bridge. | **On a phone.** The same page at 390 px wide. |
+
 ## Why
 
 A lab-trained model scores 99.4% on PlantVillage and 28.0% on PlantDoc field photos. The study shows that "which fix
