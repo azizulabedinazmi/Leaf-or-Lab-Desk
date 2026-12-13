@@ -2,6 +2,7 @@
 
 [![Devpost](https://img.shields.io/badge/Devpost-Leaf_or_Lab_Research_Desk-003E54?logo=devpost&logoColor=white)](https://devpost.com/software/leaf-or-lab-research-desk)
 [![Open Agentic Web Challenge](https://img.shields.io/badge/Hackathon-Open_Agentic_Web_Challenge-7bd88f)](https://cognizant-agenticweb.devpost.com/)
+[![Submitted](https://img.shields.io/badge/Devpost-Submitted_Dec_2026-success?logo=devpost&logoColor=white)](https://devpost.com/software/leaf-or-lab-research-desk)
 [![Live site](https://img.shields.io/badge/Live_site-GitHub_Pages-c8f26a?logo=github&logoColor=black)](https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/)
 [![Spec](https://img.shields.io/badge/Agentic_Web_spec-profile_0.3-2f6b3a)](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
 [![Study](https://img.shields.io/badge/Study-Leaf_or_Lab-1d4a2b)](https://github.com/azizulabedinazmi/Leaf-or-Lab)
