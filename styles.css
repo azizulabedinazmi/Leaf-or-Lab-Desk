@@ -232,7 +232,14 @@ td.neg { color: var(--loss); font-weight: 600; }
 .facts dt { font: 600 12px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--on-night-soft); background: rgba(255, 255, 255, .03); }
 .facts code { color: var(--lime); }
 
-footer { margin-top: 64px; padding: 28px 0 44px; border-top: 1px solid var(--line-night); color: var(--on-night-soft); font-size: 14px; }
+footer { margin-top: 72px; padding: 36px 0 48px; border-top: 1px solid var(--line-night); color: var(--on-night-soft); font-size: 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .25)); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; }
+.foot p { margin: 0; }
+.foot-title { display: flex; align-items: center; gap: 10px; margin-bottom: 8px !important; font: 500 20px var(--display); color: var(--on-night); }
+.foot-links { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 28px; justify-content: end; }
+.foot-links a { color: var(--on-night); text-decoration: none; transition: color .2s; }
+.foot-links a:hover { color: var(--lime); }
+.foot-fine { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--line-night); font-size: 13px; }
 
 /* Assistant: the runtime reads these variables; the chat sits on the paper sheet. */
 .sheet-glow { box-shadow: 0 0 0 1px rgba(200, 242, 106, .35), 0 30px 90px -30px rgba(123, 216, 143, .45); }
@@ -293,6 +300,8 @@ body > dialog button { margin-right: 8px; }
   .hero { grid-template-columns: 1fr; padding-top: 40px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr; }
+  .foot-links { justify-content: start; }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }

@@ -113,7 +113,7 @@ numbers are copied as published. No images are hosted.
   `Content-Security-Policy` that `_headers` asks for on `runtime/sandbox-worker.js`. Hosts that read `_headers`
   (Netlify, Cloudflare Pages) apply it.
 - `write` actions run without a dialog in this runtime. The only write here changes the explorer's view.
-- The study is independent research under revision, not an agronomic tool.
+- The study is independent research and a research resource, not an agronomic or diagnostic tool.
 
 ## Credits and license
 

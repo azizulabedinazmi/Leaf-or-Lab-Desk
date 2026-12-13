@@ -13,7 +13,7 @@ export class Desk {
     title: "One Field Set Is Not Enough: Lab-to-Field Conclusions for PlantVillage Models Change with the Test Set",
     shortTitle: "Leaf or Lab?",
     author: "Azizul Abedin Azmi",
-    status: "Independent research, draft under revision. Not affiliated with the dataset owners and not an agronomic tool.",
+    status: "Independent research by Azizul Abedin Azmi. Not affiliated with the dataset owners; a research resource, not an agronomic or diagnostic tool.",
     question: "Plant disease models trained on PlantVillage lab photos score about 99% in the lab. Do conclusions about which fix helps in the field hold when the field test set changes?",
     answer: "Often not. Gains measured on PlantDoc reverse on other field sets, beyond bootstrap noise after Holm correction.",
     setup: [
