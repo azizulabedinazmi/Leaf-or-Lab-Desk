@@ -5,8 +5,8 @@ classifiers trained on PlantVillage lab photos, tested on four field photo sets.
 table, and an agent network that runs in the browser answers questions from those tables. It can set the page's
 results explorer for the visitor, and asks a partner agentic website to explain statistics terms.
 
-**Live site:** https://azizulabedinazmi.github.io/leaf-or-lab-desk/
-**Network URL:** `https://azizulabedinazmi.github.io/leaf-or-lab-desk/leaf_or_lab_desk`
+**Live site:** https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/
+**Network URL:** `https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/leaf_or_lab_desk`
 
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) on the
 [Worldwide Agentic Web MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (profile 0.3).
@@ -62,7 +62,7 @@ Add the network URL to an agent's `tools`, and the origin to `allowed_peers`:
 ```
 
 ```hocon
-"tools": ["https://azizulabedinazmi.github.io/leaf-or-lab-desk/leaf_or_lab_desk"]
+"tools": ["https://azizulabedinazmi.github.io/Leaf-or-Lab-Desk/leaf_or_lab_desk"]
 ```
 
 The calling site's visitor sees a consent card first. The network then runs in that visitor's browser, on their
